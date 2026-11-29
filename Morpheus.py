@@ -14,10 +14,10 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 app = Flask(__name__)
 
-# ===== CONFIGURACAO MISTRAL AI =====
-API_KEY = "Pbode2uRmfKMMuRogn0Ref7iIxC7khqx"
-API_URL = "https://api.mistral.ai/v1/chat/completions"
-MODEL = "mistral-large-latest"
+# ===== CONFIGURACAO POLLINATIONS AI =====
+API_KEY = 'sk_ZU2KUB9PCvAoDtF6L4szjm8a9unkl0lE'
+API_URL = 'https://gen.pollinations.ai/v1/chat/completions'
+MODEL = 'openai'
 
 # URLs para notícias
 WORLD_NEWS_URL = (
@@ -494,7 +494,7 @@ Suas respostas devem ser:
     # Adiciona a mensagem atual
     messages.append({"role": "user", "content": prompt})
 
-    print(f"[AI] Enviando requisição para Mistral com {len(messages)} mensagens de contexto")
+    print(f"[AI] Enviando requisição para Pollinations com {len(messages)} mensagens de contexto")
     print(f"[AI] Contexto: {contexto[:100] if contexto else 'Nenhum'}...")
 
     payload = {
@@ -528,7 +528,7 @@ Suas respostas devem ser:
         return "Desculpe, a API está demorando para responder. Tente novamente em alguns segundos."
     except requests.exceptions.RequestException as e:
         print(f"[AI] ERRO de conexão: {e}")
-        return f"Falha de conexao com a API Mistral ({e})."
+        return f"Falha de conexão com a API Pollinations ({e})."
     except Exception as e:
         print(f"[AI] ERRO inesperado: {e}")
         return f"Erro inesperado: {e}"
